@@ -1,0 +1,48 @@
+# Database configuration files
+db.php
+config.php
+database.php
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Uploads directory (contains user uploaded files)
+uploads/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+error.log
+access.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Node modules (if using npm)
+node_modules/
+
+# Composer (if using PHP packages)
+vendor/
+
+# Cache directories
+cache/
+tmp/

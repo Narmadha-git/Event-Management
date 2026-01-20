@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content and CSS Slider</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: #007bff;
+            padding: 10px;
+            color: white;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header #search-bar {
+            margin-top: 10px;
+        }
+
+        header #search-bar input {
+            padding: 10px;
+            border: 2px solid #ef93e1;
+            border-radius: 5px;
+            width: 200px;
+        }
+
+        header #search-bar button {
+            padding: 10px 20px;
+            border: none;
+            background-color: white;
+            color: #40dcde;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        header #search-bar button:hover {
+            background-color: #f0f0f0;
+        }
+
+        header #search-bar .fa-search {
+            margin-left: -25px;
+            cursor: pointer;
+            color: #e7647e;
+        }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hackathon-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hackathon-box {
+            border: 1px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            background-color: white;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .hackathon-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hackathon-box h3 {
+            margin: 0;
+            color: #f5722b;
+        }
+
+        .hackathon-box p {
+            margin: 5px 0;
+        }
+
+        .hackathon-box img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            text-align: center;
+            bottom: 0;
+            margin: 0;
+            width: 100%;
+            position: fixed;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer .list-inline {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer .list-inline-item {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">My Website</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header with Search Bar -->
+    <header>
+        <h1>Welcome to Hackathon Finder</h1>
+        <div id="search-bar">
+            <input type="text" placeholder="Search for hackathons..." id="search-input">
+            <i class="fa fa-search" onclick="search()"></i>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <div class="hackathon-container" id="results"></div>
+    </main>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+        <ul class="list-inline">
+            <li class="list-inline-item"><a href="#">Privacy Policy</a></li>
+            <li class="list-inline-item"><a href="#">Terms of Service</a></li>
+            <li class="list-inline-item"><a href="#">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <script>
+        // Sample data for hackathons
+        const hackathons = [
+            {
+                name: 'Tech Innovators Hackathon',
+                date: 'March 15, 2023',
+                college: 'Stanford University',
+                image: 'https://via.placeholder.com/300x200?text=Tech+Innovators'
+            },
+            {
+                name: 'AI Hackathon',
+                date: 'April 20, 2023',
+                college: 'MIT',
+                image: 'https://via.placeholder.com/300x200?text=AI+Challenge'
+            },
+            {
+                name: 'CodeFest Hackathon',
+                date: 'May 10, 2023',
+                college: 'Harvard University',
+                image: 'https://via.placeholder.com/300x200?text=CodeFest+2023'
+            },
+            {
+                name: 'CyberHack Hackathon',
+                date: 'June 12, 2023',
+                college: 'Carnegie Mellon University',
+                image: 'https://via.placeholder.com/300x200?text=CyberHack'
+            },
+            {
+                name: 'Hack the Future Hackathon',
+                date: 'July 18, 2023',
+                college: 'University of California, Berkeley',
+                image: 'https://via.placeholder.com/300x200?text=Hack+the+Future'
+            },
+            {
+                name: 'Green Tech Hackathon',
+                date: 'August 22, 2023',
+                college: 'University of Cambridge',
+                image: 'https://via.placeholder.com/300x200?text=Green+Tech+Hack'
+            },
+            {
+                name: 'Quantum Leap Hackathon',
+                date: 'September 15, 2023',
+                college: 'ETH Zurich',
+                image: 'https://via.placeholder.com/300x200?text=Quantum+Leap'
+            }
+        ];
+
+        // Function to perform search
+        function search() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+
+            const filteredHackathons = hackathons.filter(hackathon =>
+                hackathon.name.toLowerCase().includes(query) ||
+                hackathon.college.toLowerCase().includes(query)
+            );
+
+            if (filteredHackathons.length === 0) {
+                results.innerHTML = '<p>No hackathons found. Try a different search!</p>';
+            } else {
+                filteredHackathons.forEach(hackathon => {
+                    const box = document.createElement('div');
+                    box.className = 'hackathon-box';
+                    box.innerHTML = `
+                        <img src="${hackathon.image}" alt="${hackathon.name}">
+                        <h3>${hackathon.name}</h3>
+                        <p><strong>Date:</strong> ${hackathon.date}</p>
+                        <p><strong>College:</strong> ${hackathon.college}</p>
+                    `;
+                    results.appendChild(box);
+                });
+            }
+        }
+
+        // Optional: allow "Enter" key to trigger search
+        document.getElementById('search-input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+    </script>
+</body>
+</html>

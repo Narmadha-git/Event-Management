@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Organizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        .event {
+            background: #e9ecef;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#posts">Posts</a>
+        <a href="#contact">Contact</a>
+        <a href="#events">Events</a>
+    </div>
+
+    <div class="container" id="home">
+        <h1>Welcome to Our Event Organizer</h1>
+        <p>Your one-stop solution for organizing and participating in exciting events like hackathons, workshops, and more!</p>
+    </div>
+
+    <div class="container" id="about">
+        <h2>About Us</h2>
+        <p>We are dedicated to bringing together innovators and creators through various events. Our mission is to foster collaboration and creativity in the tech community.</p>
+    </div>
+
+    <div class="container" id="posts">
+        <h2>Recent Posts</h2>
+        <div class="event">
+            <h3>Upcoming Hackathon</h3>
+            <p>Join us for our next hackathon on March 15, 2024. Register now to secure your spot!</p>
+        </div>
+        <div class="event">
+            <h3>Workshop on AI</h3>
+            <p>Don't miss our workshop on Artificial Intelligence on April 10, 2024. Learn from industry experts!</p>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <h2>Contact Us</h2>
+        <p>If you have any questions or need more information, feel free to reach out to us at <a href="mailto:info@example.com">info@example.com</a>.</p>
+    </div>
+
+    <div class="container" id="events">
+        <h2>Events</h2>
+        <div class="event">
+            <h3>Hackathon 2024</h3>
+            <p>Date: March 15-16, 2024</p>
+            <p>Location: Tech Hub, City Center</p>
+            <p>Join us for a weekend of coding, collaboration, and innovation!</p>
+        </div>
+        <div class="event">
+            <h3>AI Workshop</h3>
+            <p>Date: April 10, 2024</p>
+            <p>Location: Innovation Lab, Downtown</p>
+            <p>Learn the latest trends in AI and how to implement them in your projects.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Event Organizer. All rights reserved.</p>
+    </footer>
+
+    <script>
+       
